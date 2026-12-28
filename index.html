@@ -45,8 +45,8 @@ const riddles=[
 {q:"The more you take,\nthe more you leave behind.\nWhat am I?",a:"footstep"},
 {q:"What gets wetter\nthe more it dries?",a:"towel"},
 {q:"If you have 3 apples\nand take away 2,\nhow many do you have?",a:"2"}
-];
-let i=0,score=0,done=false;
+]; 
+let i=Math.floor(Date.now()/86400000)%riddles.length ,score=0;
 let best=localStorage.getItem('best')||0;
 function show(){document.getElementById('q').innerText=riddles[i].q;document.getElementById('ans').value='';document.getElementById('msg').innerText='';done=false;update();}
 function update(){document.getElementById('score').innerText=`Score: ${score} | Best: ${best} | Level: ${i+1}/${riddles.length}`;}
