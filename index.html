@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAIN GAME - Daily Riddles</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff;color:#000;text-align:center;padding:20px;margin:0}
+h1{font-size:42px;margin:10px} h1 span{color:red}
+#score{font-weight:bold;font-size:18px}
+.card{border:3px solid #000;border-radius:16px;padding:20px;margin:20px auto;max-width:420px}
+#q{font-size:24px;font-weight:bold;line-height:1.5;white-space:pre-line}
+input{width:90%;padding:14px;font-size:18px;border:2px solid #000;border-radius:10px;text-align:center}
+button{background:red;color:#fff;border:0;padding:14px 22px;font-size:18px;font-weight:bold;border-radius:10px;margin:8px;cursor:pointer}
+.black{background:#000}
+#msg{font-size:20px;font-weight:bold;min-height:28px}
+</style>
+</head>
+<body>
+<h1>BRAIN <span>GAME</span></h1>
+<p>99% fail. Are you a genius? 🧠</p>
+<p id="score">Score: 0 | Level: 1/5</p>
+<div class="card">
+<p id="q"></p>
+<input id="ans" placeholder="Type your answer">
+<p id="msg"></p>
+<button onclick="check()">CHECK</button>
+<button class="black" onclick="next()">NEXT ➜</button>
+</div>
+<p>New riddles daily! Share with friends 🌍</p>
+<script>
+const riddles=[
+{q:"Mary's father has 5 daughters:\n1. Nunu\n2. Nene\n3. Nini\n4. Nono\n5. ???",a:"mary"},
+{q:"Sarah's mother has 5 daughters:\n1. Nana\n2. Nene\n3. Nini\n4. Nono\n5. ???",a:"sarah"},
+{q:"John's mother has 4 children:\n1. April\n2. May\n3. June\n4. ???",a:"john"},
+{q:"A farmer has 17 sheep.\nAll but 9 die.\nHow many are left?",a:"9"},
+{q:"What can be opened\nbut cannot be closed?",a:"egg"}
+];
+let i=0,score=0,done=false;
+function show(){document.getElementById('q').innerText=riddles[i].q;document.getElementById('ans').value='';document.getElementById('msg').innerText='';done=false;update();}
+function update(){document.getElementById('score').innerText=`Score: ${score} | Level: ${i+1}/${riddles.length}`;}
+function check(){let v=document.getElementById('ans').value.trim().toLowerCase();if(v.includes(riddles[i].a)){if(!done){score+=10;done=true;}document.getElementById('msg').innerText='✅ GENIUS! Correct!';document.getElementById('msg').style.color='green';}else{document.getElementById('msg').innerText='❌ Wrong! Think again 😂';document.getElementById('msg').style.color='red';}update();}
+function next(){i=(i+1)%riddles.length;show();}
+show();
+</script>
+</body>
+</html>
